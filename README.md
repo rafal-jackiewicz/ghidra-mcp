@@ -13,7 +13,7 @@ the tools; you check the answer.
 ## Written for a book
 
 This project was written for the book
-**The Ferryman's Ledger: Raising dead software with Ghidra, ghidra-mcp and an AI assistant**
+**[The Ferryman's Ledger: Raising dead software with Ghidra, ghidra-mcp and an AI assistant](https://www.amazon.com/dp/B0HSHYK6S2)**
 by Rafał Jackiewicz.
 
 The book shows how to read programs whose source code is gone, and how to rebuild them with
@@ -28,7 +28,7 @@ proof that nothing changed. It covers:
 - the clean-room technique, with a complete protocol, for when the software is not yours;
 - prompts, rules for AI agents, security, operations and troubleshooting.
 
-Every example in the book can be followed with this repository; the programs it analyses are
+[Get the book on Amazon.](https://www.amazon.com/dp/B0HSHYK6S2) Every example in it can be followed with this repository; the programs it analyses are
 in [`examples/`](examples/).
 
 ## How it works
