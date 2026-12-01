@@ -51,7 +51,7 @@ open in only one process at a time).
 | What | Version | Notes |
 |---|---|---|
 | Linux | x86-64 | Developed and tested on Debian 11. |
-| Ghidra | 12.1.x | [Releases](https://github.com/NationalSecurityAgency/ghidra/releases). Ghidra 12.2 and later need JDK 25. |
+| Ghidra | 12.1.x | See [Installing Ghidra](#installing-ghidra) below. Ghidra 12.2 and later need JDK 25. |
 | JDK | 21 | For Ghidra 12.1, e.g. [Eclipse Temurin 21](https://adoptium.net). Only Ghidra uses it. |
 | CMake | 3.16 or newer | To build the server. |
 | C++ compiler | C++17 | GCC or Clang. |
@@ -68,6 +68,47 @@ Ghidra is found automatically if it is unpacked under `~/ghidra-install/ghidra_*
 `/opt/ghidra*` (the highest version wins); otherwise pass `--ghidra-home` or set
 `GHIDRA_INSTALL_DIR`. JDK 21 is taken from `$JAVA_HOME`, else from `/usr/lib/jvm`; otherwise
 pass `--java-home`.
+
+## Installing Ghidra
+
+Ghidra needs no installer: it is a zip file that you unpack. It runs on Java, so install the
+JDK first.
+
+**1. JDK 21.** If your distribution packages OpenJDK 21 (Ubuntu 24.04, for example), install
+that: `apt install openjdk-21-jdk`. Otherwise take Eclipse Temurin from the Adoptium
+repository. As root on Debian or Ubuntu:
+
+```bash
+mkdir -p /etc/apt/keyrings
+wget -qO- https://packages.adoptium.net/artifactory/api/gpg/key/public \
+    | gpg --dearmor -o /etc/apt/keyrings/adoptium.gpg
+echo "deb [signed-by=/etc/apt/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb \
+    $(. /etc/os-release; echo $VERSION_CODENAME) main" > /etc/apt/sources.list.d/adoptium.list
+apt update && apt install -y temurin-21-jdk
+/usr/lib/jvm/temurin-21-jdk-amd64/bin/java -version      # openjdk version "21..."
+```
+
+**2. Ghidra 12.1.** On the [releases page](https://github.com/NationalSecurityAgency/ghidra/releases)
+take the newest release of the **12.1** series, which is not the one at the top: 12.2 and later
+need JDK 25. At the time of writing that is 12.1.4. As your normal user:
+
+```bash
+cd ~/Downloads
+wget https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.1.4_build/ghidra_12.1.4_PUBLIC_20260921.zip
+sha256sum ghidra_12.1.4_PUBLIC_20260921.zip
+#   must match the SHA-256 on the release page:
+#   ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db
+mkdir -p ~/ghidra-install
+unzip -q ghidra_12.1.4_PUBLIC_20260921.zip -d ~/ghidra-install
+```
+
+That is all `ghidra-mcp` needs: it finds Ghidra in `~/ghidra-install` and JDK 21 in
+`/usr/lib/jvm` by itself. To use Ghidra's own window as well, start
+`~/ghidra-install/ghidra_12.1.4_PUBLIC/ghidraRun`; if it asks for a JDK, give it
+`/usr/lib/jvm/temurin-21-jdk-amd64` (or set `JAVA_HOME` to that before starting it).
+
+Ghidra uses up to 2 GB of memory by default. For large binaries raise it with
+`GHIDRA_HEADLESS_MAXMEM=8G` in the environment of `ghidra-mcp`.
 
 ## Install
 
