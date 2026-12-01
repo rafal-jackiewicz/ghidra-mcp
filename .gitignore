@@ -4,7 +4,6 @@ cmake-build-*/
 examples/build/
 __pycache__/
 
-# Documentation is kept out of the repository
+# Documentation is kept out of the repository (README.md is the public one)
 docs/
 GHIDRA.md
-README.md
